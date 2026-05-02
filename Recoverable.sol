@@ -17,7 +17,7 @@ contract Recoverable is CanReclaimToken, Claimable {
   /**
    * @dev Transfer all ether held by the contract to the contract owner.
    */
-  function reclaimEther() external onlyOwner {
+  function reclaimEther() external onlyManyOwners {
     owner.transfer(address(this).balance);
   }
 
